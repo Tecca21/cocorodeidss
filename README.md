@@ -22,7 +22,7 @@ New requests do not trigger an email, so check the portal, or add a Supabase dat
 
 ## Before launch
 - Add your registered company details in `public/js/config.js`.
-- Have a lawyer review `public/legal.html`, and add terms of service (including cancellation rights) and how long you keep data.
+- Have a lawyer review `public/terms.html` and `public/legal.html`. Still to decide: company details, governing law and how long you keep data.
 - The form allows five requests per email address per hour. If it attracts spam, add a CAPTCHA such as Cloudflare Turnstile.
 
 ## Credits
