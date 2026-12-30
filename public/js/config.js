@@ -5,5 +5,5 @@ window.SITE = {
   email: '',            // leave empty to hide the Email option
   whatsapp: '447413654483',         // international format, digits only, e.g. '447700900123'
   legalName: '',        // registered company name
-  registration: '',     // registration number and registered address
+  registration: 'Based in the United Kingdom',     // registration number and registered address
 };

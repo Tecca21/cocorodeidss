@@ -33,10 +33,17 @@
   <div class="copy">
     <h1>Welcome. Let’s get your official application right.</h1>
     <p>Independent guidance for driving licence and ID card applications in the United States, the United Kingdom and the Netherlands.</p>
-    <div class="row"><a class="btn gold" href="#request">Request assistance</a><a class="btn line" href="#countries">See your country</a></div>
+    <div class="row"><a class="btn gold go" href="#request">Request assistance</a><a class="btn line" href="#countries">See your country</a></div>
   </div>
+  <div class="world">
   <div class="stage" id="stage" role="img" aria-label="A turning globe inside gold and silver rings, with markers on the United States, the United Kingdom and the Netherlands">
     <svg id="still" viewBox="0 0 400 400" fill="none" aria-hidden="true"><defs><radialGradient id="g" cx=".36" cy=".3"><stop stop-color="#3a63a8"/><stop offset="1" stop-color="#0a1a38"/></radialGradient></defs><circle cx="200" cy="200" r="122" fill="url(#g)"/><g stroke="#ccd3df" opacity=".4"><ellipse cx="200" cy="200" rx="50" ry="122"/><ellipse cx="200" cy="200" rx="98" ry="122"/><path d="M78 200h244M94 140h212M94 260h212"/></g><ellipse cx="200" cy="200" rx="186" ry="58" stroke="#d3ab55" stroke-width="7" transform="rotate(-24 200 200)"/><circle cx="200" cy="200" r="160" stroke="#ccd3df" stroke-width="4"/></svg>
+  </div>
+  <div class="spin"><div class="chips" role="group" aria-label="Turn the globe to a country">
+    <button type="button" data-country="us" aria-pressed="false"><img src="img/us.svg" alt="">United States</button>
+    <button type="button" data-country="uk" aria-pressed="false"><img src="img/gb.svg" alt="">United Kingdom</button>
+    <button type="button" data-country="nl" aria-pressed="false"><img src="img/nl.svg" alt="">Netherlands</button></div>
+    <p id="fact" aria-live="polite">Choose a country to see who issues your document.</p></div>
   </div>
 </div></section>
 
@@ -45,6 +52,7 @@
     <h2>We guide the application. The government issues the document.</h2>
     <p class="lead">Every country has its own forms, evidence rules and offices. We explain which process applies to you, help you gather what it asks for, and stay with you until the authority has made its decision.</p>
   </div>
+  <div class="layers"><ol><li>You apply</li><li>We guide</li><li>The authority issues</li></ol></div>
   <dl>
     <div><dt>Independent</dt><dd>We are a private service with no link to any government. Our name, site and messages will never suggest otherwise.</dd></div>
     <div><dt>Official routes only</dt><dd>Your application goes to the authority that issues the document. We do not make, sell or supply identity documents or licences, and no one can buy one through us.</dd></div>
@@ -55,12 +63,12 @@
 <section class="band dark" id="services"><div class="in">
   <h2>Our services</h2>
   <ul class="svc">
-    <li><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2"><circle cx="15" cy="15" r="12"/><circle cx="15" cy="15" r="3.4"/><path d="M3.5 13 11.8 14M26.5 13l-8.3 1M15 18.4V27"/></svg><div><h3>Driving Licence Application Assistance</h3><p>First licences, renewals and replacements: which category you need, what evidence to bring, and which tests or checks come first.</p></div></li>
-    <li><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2"><circle cx="15" cy="9.5" r="5.5"/><path d="M4 27c0-7 5-10 11-10s11 3 11 10"/></svg><div><h3>Citizen ID Application Guidance</h3><p>An explanation of which form of ID you are entitled to as a citizen or resident, and the official route to apply for it.</p></div></li>
-    <li><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 27h24M5 23h20M7 23V12M12.500 23V12M17.500 23V12M23 23V12M3 11.500 15 3l12 8.500z"/></svg><div><h3>National Identity Card Assistance</h3><p>Support for the Dutch identity card, and clear alternatives in countries that have no national card.</p></div></li>
-    <li><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2"><path d="M26 12A11.500 11.500 0 0 0 5 9M4 18a11.500 11.500 0 0 0 21 3M5 3v6h6M25 27v-6h-6"/></svg><div><h3>ID Card Renewal and Replacement Guidance</h3><p>What to do when a card has expired or your details have changed, and how to report one lost or stolen before replacing it.</p></div></li>
-    <li><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12l6 6v18H6zM18 3v6h6M10.500 18l3 3 6-6"/></svg><div><h3>Document Preparation Assistance</h3><p>A checklist for your own situation, and a review of your answers for gaps or mistakes before you submit.</p></div></li>
-    <li><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2"><circle cx="15" cy="15" r="12"/><path d="M15 8v7.500l5 3"/></svg><div><h3>Application Status and Progress Support</h3><p>Follow each stage in your portal, and get help understanding letters or requests from the authority.</p></div></li>
+    <li data-tilt><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2"><circle cx="15" cy="15" r="12"/><circle cx="15" cy="15" r="3.4"/><path d="M3.5 13 11.8 14M26.5 13l-8.3 1M15 18.4V27"/></svg><div><h3>Driving Licence Application Assistance</h3><p>First licences, renewals and replacements: which category you need, what evidence to bring, and which tests or checks come first.</p><a class="act" href="#request" data-doc="driving-licence" data-help="">Get help with this</a></div></li>
+    <li data-tilt><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2"><circle cx="15" cy="9.5" r="5.5"/><path d="M4 27c0-7 5-10 11-10s11 3 11 10"/></svg><div><h3>Citizen ID Application Guidance</h3><p>An explanation of which form of ID you are entitled to as a citizen or resident, and the official route to apply for it.</p><a class="act" href="#request" data-doc="" data-help="">Get help with this</a></div></li>
+    <li data-tilt><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 27h24M5 23h20M7 23V12M12.500 23V12M17.500 23V12M23 23V12M3 11.500 15 3l12 8.500z"/></svg><div><h3>National Identity Card Assistance</h3><p>Support for the Dutch identity card, and clear alternatives in countries that have no national card.</p><a class="act" href="#request" data-doc="national-id" data-help="">Get help with this</a></div></li>
+    <li data-tilt><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2"><path d="M26 12A11.500 11.500 0 0 0 5 9M4 18a11.500 11.500 0 0 0 21 3M5 3v6h6M25 27v-6h-6"/></svg><div><h3>ID Card Renewal and Replacement Guidance</h3><p>What to do when a card has expired or your details have changed, and how to report one lost or stolen before replacing it.</p><a class="act" href="#request" data-doc="" data-help="replacement">Get help with this</a></div></li>
+    <li data-tilt><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12l6 6v18H6zM18 3v6h6M10.500 18l3 3 6-6"/></svg><div><h3>Document Preparation Assistance</h3><p>A checklist for your own situation, and a review of your answers for gaps or mistakes before you submit.</p><a class="act" href="#request" data-doc="" data-help="preparation">Get help with this</a></div></li>
+    <li data-tilt><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2"><circle cx="15" cy="15" r="12"/><path d="M15 8v7.500l5 3"/></svg><div><h3>Application Status and Progress Support</h3><p>Follow each stage in your portal, and get help understanding letters or requests from the authority.</p><a class="act" href="#request" data-doc="" data-help="status">Get help with this</a></div></li>
   </ul>
 </div></section>
 
@@ -74,7 +82,7 @@
       <p>There is no single national ID card. Each state’s motor vehicle agency issues its own driver’s licenses and state ID cards, with its own forms and fees.</p>
       <ul><li><b>Driver’s license.</b> First licence, renewal, replacement or moving from another state.</li><li><b>State ID card.</b> Photo ID for people who do not drive.</li><li><b>REAL ID.</b> Understanding the extra evidence your state asks for.</li></ul>
       <p class="off">Apply directly: <br><a href="https://www.usa.gov/state-motor-vehicle-services" rel="noopener">Find your state agency</a><a href="https://www.tsa.gov/realid" rel="noopener">REAL ID</a></p>
-      <a class="btn gold" href="#request" data-country="us">Request help for the US</a></div>
+      <a class="btn gold go" href="#request" data-country="us">Request help for the US</a></div>
   </article>
   <article class="land" id="uk">
     <div class="flag"><div><img src="img/gb.svg" alt="Flag of the United Kingdom" width="640" height="480"></div></div>
@@ -82,7 +90,7 @@
       <p>The UK does not issue a national identity card. Driving licences come from DVLA in Great Britain and from DVA in Northern Ireland.</p>
       <ul><li><b>Driving licence.</b> First provisional, renewal, replacement or a change of details.</li><li><b>Voter Authority Certificate.</b> Free photo ID for voting in person. It is not general proof of identity.</li><li><b>Proof of age cards.</b> Finding a card provider in the national PASS scheme.</li></ul>
       <p class="off">Apply directly: <br><a href="https://www.gov.uk/apply-first-provisional-driving-licence" rel="noopener">Provisional licence</a><a href="https://www.gov.uk/renew-driving-licence" rel="noopener">Renew a licence</a><a href="https://www.nidirect.gov.uk/information-and-services/motoring" rel="noopener">Northern Ireland</a><a href="https://www.gov.uk/apply-for-photo-id-voter-authority-certificate" rel="noopener">Voter certificate</a></p>
-      <a class="btn gold" href="#request" data-country="uk">Request help for the UK</a></div>
+      <a class="btn gold go" href="#request" data-country="uk">Request help for the UK</a></div>
   </article>
   <article class="land" id="nl">
     <div class="flag"><div><img src="img/nl.svg" alt="Flag of the Netherlands" width="640" height="480"></div></div>
@@ -90,7 +98,7 @@
       <p>Dutch nationals can hold a national identity card. Applications for ID cards and driving licences generally run through your municipality, and some licence renewals can be made online with RDW.</p>
       <ul><li><b>Driving licence (rijbewijs).</b> First licence, renewal or replacement.</li><li><b>Identity card (identiteitskaart).</b> Preparing for your appointment, including photo requirements.</li><li><b>Living abroad.</b> Where Dutch nationals outside the Netherlands can apply.</li></ul>
       <p class="off">Apply directly: <br><a href="https://www.rdw.nl/en/driving-licence" rel="noopener">RDW driving licences</a><a href="https://www.government.nl/themes/justice-security-and-defence/identification-documents" rel="noopener">Identity documents</a><a href="https://www.netherlandsworldwide.nl/passport-id-card" rel="noopener">Applying from abroad</a></p>
-      <a class="btn gold" href="#request" data-country="nl">Request help for the Netherlands</a></div>
+      <a class="btn gold go" href="#request" data-country="nl">Request help for the Netherlands</a></div>
   </article>
 </div></section>
 
@@ -107,7 +115,7 @@
 <section class="band dark" id="request"><div class="in split">
   <div><h2>Request assistance</h2><p class="lead" style="color:var(--silver)">Tell us where you are applying and what for. Sending this form is free and does not commit you to anything.</p>
   <p style="margin-top:22px">Please leave out identity numbers, licence numbers, card details and copies of documents. We do not need them to reply to you.</p>
-  <img class="emblem" src="img/emblem.jpg" alt="" width="900" height="900"></div>
+  <img class="emblem" data-tilt src="img/emblem.jpg" alt="" width="900" height="900"></div>
   <div class="panel">
     <form id="rform">
       <fieldset><legend>Country</legend><div class="pick">
@@ -121,7 +129,7 @@
       <label>Anything we should know? <span class="hint">Optional</span><textarea name="notes" id="notes" maxlength="2000"></textarea></label>
       <label class="check"><input type="checkbox" name="ack" id="ack" required><span>I understand that Cocorodeids is not a government agency, that I can apply directly myself, and that only the authority can issue my document. I have read the <a href="terms.html">terms of service</a> and <a href="legal.html#privacy">privacy notice</a>.</span></label>
       <p class="msg" role="alert"></p>
-      <button class="btn gold">Send request</button>
+      <button class="btn gold go">Send request</button>
     </form>
     <div id="done" hidden tabindex="-1"></div>
   </div>
@@ -156,6 +164,7 @@
 </div></section>
 </main>
 
+<div class="dock" id="dock"><a class="btn gold go" href="#request">Get help</a><a class="btn chat" id="dockwa" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.300-4A8.500 8.500 0 1 1 8.500 19z"/><path d="M8.500 10.500h7M8.500 13.500h4.500" stroke-linecap="round"/></svg>WhatsApp</a></div>
 <footer class="foot"><div class="in">
   <a class="logo" href="#home"><img src="img/logo.png" alt="">COCORODEIDS</a>
   <p>Cocorodeids is an independent document assistance service. It is not a government agency and is not affiliated with or endorsed by one. All official identity documents and driving licences are issued by the relevant government authorities. Cocorodeids does not create, sell or imitate official identity documents, government seals or licences.</p>

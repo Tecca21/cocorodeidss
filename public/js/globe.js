@@ -33,10 +33,11 @@
   globe.add(dots);
 
   // Washington DC, London, Amsterdam
-  const places = [[38.9, -77], [51.5, -.1], [52.4, 4.9]];
+  const places = [[38.9, -77], [51.5, -.1], [52.4, 4.9]], pins = [];
   for (const [la, lo] of places) {
-    const pin = new THREE.Mesh(new THREE.SphereGeometry(.022, 20, 16), gold); pin.position.copy(at(la, lo, 1.03)); globe.add(pin);
+    const pin = new THREE.Mesh(new THREE.SphereGeometry(.022, 20, 16), gold); pin.position.copy(at(la, lo, 1.03)); globe.add(pin); pins.push(pin);
   }
+  const halo = new THREE.Mesh(new THREE.TorusGeometry(.06, .007, 10, 48), new THREE.MeshBasicMaterial({ color: '#ffe09a' })); halo.visible = false; globe.add(halo);
   const a = at(...places[0], 1.03), b = at(...places[1], 1.03), mid = a.clone().add(b).normalize().multiplyScalar(1.34);
   globe.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a, mid, b), 60, .006, 8), gold));
 
@@ -57,16 +58,30 @@
     const w = stage.clientWidth, ht = stage.clientHeight; if (!w || !ht) return;
     renderer.setSize(w, ht, false); cam.aspect = w / ht; cam.position.z = 5.5 / Math.min(1, cam.aspect); cam.updateProjectionMatrix(); draw();
   };
-  let t = 0, px = 0, py = 0;
+  let t = 0, px = 0, py = 0, ry = -.86, rx = .56, ty = ry, tx = rx, swing = .3, grab = null;
+  // Where to turn for each country: longitude and latitude to centre, and its marker.
+  const views = { us: [-88, 38, 0], uk: [-2, 53, 1], nl: [6, 52, 2] }, rad = Math.PI / 180;
   const draw = () => {
-    globe.rotation.y = -.86 + Math.sin(t * .16) * .3; globe.rotation.x = .56;
+    ry += (ty - ry) * .06; rx += (tx - rx) * .06;
+    globe.rotation.y = ry + Math.sin(t * .16) * swing; globe.rotation.x = rx; halo.scale.setScalar(1 + Math.sin(t * 3) * .22);
     r1.rotation.z = t * .07; r2.parent.rotation.y = 1.15 + Math.sin(t * .2) * .25;
     world.rotation.y += (px * .22 - world.rotation.y) * .05; world.rotation.x += (py * .14 - world.rotation.x) * .05;
     renderer.render(scene, cam);
   };
   document.getElementById('still').remove(); stage.append(renderer.domElement);
   new ResizeObserver(size).observe(stage); size();
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  document.addEventListener('click', e => {
+    const v = views[e.target.closest('[data-country]')?.dataset.country]; if (!v) return;
+    const goal = -(v[0] + 90) * rad; ty = goal + Math.round((ry - goal) / (2 * Math.PI)) * 2 * Math.PI; tx = v[1] * rad + .2; swing = .05;
+    const p = pins[v[2]].position; halo.position.copy(p); halo.visible = true; halo.lookAt(globe.localToWorld(p.clone().multiplyScalar(2)));
+    if (still) { ry = ty; rx = tx; draw(); }
+  });
+  const el = renderer.domElement;
+  el.onpointerdown = e => { grab = e.clientX; el.setPointerCapture(e.pointerId); };
+  el.onpointermove = e => { if (grab === null) return; ty += (e.clientX - grab) * .008; grab = e.clientX; if (still) { ry = ty; draw(); } };
+  el.onpointerup = el.onpointercancel = () => { grab = null; };
+  if (still) return;
   addEventListener('pointermove', e => { px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1; }, { passive: true });
   let last = 0, on = false;
   const tick = n => { if (!on) return; t += Math.min(.05, (n - last) / 1000); last = n; draw(); requestAnimationFrame(tick); };
