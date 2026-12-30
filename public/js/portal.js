@@ -45,11 +45,12 @@
   onSubmit($('#login'), async d => {
     if (!auth) throw new Error('This service is not connected yet. Please try again later.');
     const { error } = await auth.signInWithOtp({ email: d.email.trim(), options: { emailRedirectTo: location.origin + location.pathname } });
-    if (error) throw new Error(error.status === 429 ? 'Too many sign-in emails were requested. Please wait and try again.' : 'We could not send the email. Please check the address and try again.');
+    if (error) throw new Error(error.status === 429 ? 'Too many sign-in emails were requested. Please wait and try again.' : 'We could not send the email. Please check the address and try again, or contact us with your reference.');
     $('#login').hidden = true; $('#sent').hidden = false;
     $('#sent').textContent = `If ${d.email.trim()} is correct, a sign-in link is on its way. Check your spam folder too.`;
   });
   $('#bye').onclick = () => auth.signOut({ scope: 'local' }).then(load).catch(fail);
   if (/error_description=/.test(location.hash)) fail(new Error('That sign-in link has expired or was already used. Please request a new one.'));
+  if (whatsapp()) { $('#wlink').href = whatsapp('Hello, I need help with my request. My reference is '); $('#walt').hidden = false; }
   load().catch(fail);
 }

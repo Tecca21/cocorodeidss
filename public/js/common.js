@@ -31,6 +31,11 @@ async function rpc(name, args = {}, token) {
   if (!r.ok) throw new Error(j?.code === 'P0001' ? j.message : 'Something went wrong. Please check your answers and try again.');
   return j;
 }
+// WhatsApp link with an optional ready-written message; empty when no number is set.
+function whatsapp(text) {
+  const n = (window.SITE?.whatsapp || '').replace(/\D/g, '');
+  return n && `https://wa.me/${n}${text ? '?text=' + encodeURIComponent(text) : ''}`;
+}
 function onSubmit(form, fn) {
   form.addEventListener('submit', async e => {
     e.preventDefault();

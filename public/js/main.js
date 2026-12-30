@@ -12,17 +12,21 @@
 
   onSubmit(form, async d => {
     const ref = await rpc('submit_request', { ...d, ack: d.ack === 'on' });
-    done.replaceChildren(
+    const wa = whatsapp(`Hello, I sent a request on your website. My reference is ${ref}.`);
+    done.replaceChildren(...[
       h('h3', {}, 'Your request has been sent'),
       h('div', { className: 'codes' }, h('div', {}, 'Reference', h('b', {}, ref))),
-      h('p', {}, `To follow it, sign in to the portal with ${d.email.trim()}. We will email you a sign-in link, so there is no password to remember.`),
-      h('a', { className: 'btn gold', href: 'portal.html', style: 'margin-top:22px' }, 'Open customer portal'));
+      wa && h('p', {}, 'Please keep your reference. For the quickest reply, send it to us on WhatsApp.'),
+      wa && h('a', { className: 'btn gold', href: wa, rel: 'noopener', style: 'margin:18px 0 26px' }, 'Continue on WhatsApp'),
+      h('p', {}, `You can also follow it in the portal: sign in with ${d.email.trim()} and we will email you a link.`),
+      h('a', { className: 'btn line', href: 'portal.html', style: 'margin-top:18px' }, 'Open customer portal'),
+    ].filter(Boolean));
     form.hidden = true; done.hidden = false; done.focus();
   });
 
   const s = window.SITE || {};
   if (s.email) { $('#cmail').textContent = s.email; $('#amail').href = 'mailto:' + s.email; $('#byemail').hidden = false; }
-  if (s.whatsapp) { const n = s.whatsapp.replace(/\D/g, ''); $('#cwa').textContent = '+' + n; $('#awa').href = 'https://wa.me/' + n; $('#awa').hidden = false; }
+  if (s.whatsapp) { $('#cwa').textContent = '+' + s.whatsapp.replace(/\D/g, ''); $('#awa').href = whatsapp(); $('#awa').hidden = false; }
 
   if (s.supabaseUrl) rpc('public_reviews').then(list => {
     if (!list.length) return;
