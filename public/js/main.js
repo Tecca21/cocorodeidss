@@ -21,7 +21,7 @@
   });
 
   const s = window.SITE || {};
-  if (s.email) { $('#cmail').textContent = s.email; $('#amail').href = 'mailto:' + s.email; $('#amail').hidden = false; }
+  if (s.email) { $('#cmail').textContent = s.email; $('#amail').href = 'mailto:' + s.email; $('#byemail').hidden = false; }
   if (s.whatsapp) { const n = s.whatsapp.replace(/\D/g, ''); $('#cwa').textContent = '+' + n; $('#awa').href = 'https://wa.me/' + n; $('#awa').hidden = false; }
 
   if (s.supabaseUrl) rpc('public_reviews').then(list => {
